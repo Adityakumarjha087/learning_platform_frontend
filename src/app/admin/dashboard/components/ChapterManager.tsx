@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Card, Form, Input, Modal, Space, Typography } from 'antd';
+import { Button, Card, Form, Input, Modal, Popconfirm, Space, Typography } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 
 const { Title } = Typography;
@@ -76,13 +76,23 @@ const ChapterManager: React.FC<ChapterManagerProps> = ({
               <Space>
                 <Button
                   icon={<EditOutlined />}
+                  aria-label={`Edit chapter ${chapter.title}`}
                   onClick={() => showModal(chapter)}
                 />
-                <Button
-                  danger
-                  icon={<DeleteOutlined />}
-                  onClick={() => onDeleteChapter(chapter._id)}
-                />
+                <Popconfirm
+                  title="Delete this chapter?"
+                  description="This cannot be undone."
+                  okText="Delete"
+                  okButtonProps={{ danger: true }}
+                  cancelText="Cancel"
+                  onConfirm={() => onDeleteChapter(chapter._id)}
+                >
+                  <Button
+                    danger
+                    icon={<DeleteOutlined />}
+                    aria-label={`Delete chapter ${chapter.title}`}
+                  />
+                </Popconfirm>
               </Space>
             }
           >
