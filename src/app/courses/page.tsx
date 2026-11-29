@@ -26,6 +26,7 @@ export default function CoursesPage() {
   const [loading, setLoading] = useState(false);
   const [coursesLoading, setCoursesLoading] = useState(true);
   const [coursesError, setCoursesError] = useState('');
+  const [paymentError, setPaymentError] = useState('');
 
   useEffect(() => {
     fetchCourses();
@@ -57,6 +58,7 @@ export default function CoursesPage() {
 
   const handleJoinCourse = async (course: Course) => {
     setSelectedCourse(course);
+    setPaymentError('');
     setShowPaymentModal(true);
   };
 
@@ -65,6 +67,7 @@ export default function CoursesPage() {
     
     try {
       setLoading(true);
+      setPaymentError('');
       // Initialize Razorpay
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -91,6 +94,9 @@ export default function CoursesPage() {
             }, 3000);
           } catch (error) {
             console.error('Error verifying payment:', error);
+            setPaymentError(
+              'Your payment went through, but we could not confirm your enrollment. Please contact support before paying again.'
+            );
           }
         },
         prefill: {
@@ -106,6 +112,7 @@ export default function CoursesPage() {
       razorpay.open();
     } catch (error) {
       console.error('Error initiating payment:', error);
+      setPaymentError('We could not start the payment. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -183,6 +190,11 @@ export default function CoursesPage() {
                 <p className="text-xl font-semibold mb-6">
                   Price: ₹{selectedCourse.price}
                 </p>
+                {paymentError && (
+                  <p role="alert" className="text-red-500 text-sm mb-4">
+                    {paymentError}
+                  </p>
+                )}
                 <div className="flex justify-center space-x-4">
                   <button
                     onClick={() => setShowPaymentModal(false)}
@@ -242,7 +254,8 @@ export default function CoursesPage() {
               <div className="flex justify-between items-center">
                 <div>
                   <span className="text-sm text-gray-500 block">
-                    {course.enrolledStudents ?? 0} students enrolled
+                    {course.enrolledStudents ?? 0}{' '}
+                    {(course.enrolledStudents ?? 0) === 1 ? 'student' : 'students'} enrolled
                   </span>
                   <span className="text-lg font-semibold text-primary-600">
                     ₹{course.price}
