@@ -20,6 +20,8 @@ export default function RegisterPage() {
   const [registerAsAdmin, setRegisterAsAdmin] = useState(false);
   const [adminToken, setAdminToken] = useState('');
   const { register } = useAuth();
+  const passwordsMismatch =
+    formData.confirmPassword.length > 0 && formData.password !== formData.confirmPassword;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,6 +96,8 @@ export default function RegisterPage() {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="input-field"
                 autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
               />
             </div>
@@ -127,8 +131,15 @@ export default function RegisterPage() {
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 className="input-field"
                 autoComplete="new-password"
+                aria-invalid={passwordsMismatch}
+                aria-describedby={passwordsMismatch ? 'confirm-password-error' : undefined}
                 required
               />
+              {passwordsMismatch && (
+                <p id="confirm-password-error" className="text-xs text-red-500">
+                  Passwords do not match.
+                </p>
+              )}
             </div>
 
             <div className="flex items-center space-x-2">
@@ -149,12 +160,12 @@ export default function RegisterPage() {
                 <label htmlFor="adminToken" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                   Admin Authentication Token
                 </label>
-                <input
-                  type="text"
+                <PasswordInput
                   id="adminToken"
                   value={adminToken}
                   onChange={(e) => setAdminToken(e.target.value)}
                   className="input-field"
+                  autoComplete="off"
                   required={registerAsAdmin}
                 />
               </div>
