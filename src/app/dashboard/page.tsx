@@ -50,6 +50,7 @@ const Dashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showEnrollmentConfirm, setShowEnrollmentConfirm] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [enrolling, setEnrolling] = useState(false);
 
   useEffect(() => {
     fetchCourses();
@@ -86,7 +87,8 @@ const Dashboard: React.FC = () => {
   };
 
   const handleConfirmEnroll = async () => {
-    if (selectedCourse) {
+    if (selectedCourse && !enrolling) {
+      setEnrolling(true);
       try {
         await axios.post(`${API_URL}/api/courses/${selectedCourse._id}/enroll`);
         message.success('Enrolled successfully!');
@@ -98,11 +100,14 @@ const Dashboard: React.FC = () => {
         console.error('Error enrolling:', error);
         console.error('Backend Error Response:', error.response);
         message.error(error.response?.data?.message || 'Error enrolling in course');
+      } finally {
+        setEnrolling(false);
       }
     }
   };
 
   const handleCancelEnroll = () => {
+    if (enrolling) return;
     setShowEnrollmentConfirm(false);
     setSelectedCourse(null);
   };
@@ -137,7 +142,7 @@ const Dashboard: React.FC = () => {
                 </span>
                 {user?.role === 'admin' && (
                   <button
-                    className="w-full md:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold shadow hover:from-blue-600 hover:to-purple-600 transition"
+                    className="w-full md:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold shadow hover:from-blue-600 hover:to-purple-600 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2"
                     onClick={() => router.push('/admin/dashboard')}
                   >
                     Switch to Admin Dashboard
@@ -145,7 +150,7 @@ const Dashboard: React.FC = () => {
                 )}
                 <button
                   onClick={handleLogout}
-                  className="w-full md:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold shadow hover:from-pink-600 hover:to-purple-600 transition"
+                  className="w-full md:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold shadow hover:from-pink-600 hover:to-purple-600 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2"
                 >
                   Logout
                 </button>
@@ -218,15 +223,18 @@ const Dashboard: React.FC = () => {
         <Modal
           open={showEnrollmentConfirm}
           onCancel={handleCancelEnroll}
+          maskClosable={!enrolling}
+          keyboard={!enrolling}
           title="Confirm Enrollment"
           footer={[
-            <Button key="back" onClick={handleCancelEnroll}>
+            <Button key="back" onClick={handleCancelEnroll} disabled={enrolling}>
               Cancel
             </Button>,
             <Button
               key="submit"
               type="primary"
               onClick={handleConfirmEnroll}
+              loading={enrolling}
               className="bg-gradient-to-r from-blue-500 to-purple-500 border-0 font-semibold rounded-lg shadow hover:from-blue-600 hover:to-purple-600 transition"
             >
               {selectedCourse?.price === 0 ? 'Enroll for Free' : `Pay ₹${selectedCourse?.price}`}
