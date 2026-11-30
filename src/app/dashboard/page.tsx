@@ -1,23 +1,16 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Card, Progress, Typography, Space, Button, List, Tag, Row, Col, Spin, message, Modal } from 'antd';
+import { Card, Typography, Button, Row, Col, Spin, message, Modal } from 'antd';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import axios from 'axios';
 import { ArrowRightOutlined } from '@ant-design/icons';
 
-const { Title, Text } = Typography;
+const { Title } = Typography;
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://learning-platform-backend-sa8z.onrender.com';
-
-interface QuizScore {
-  chapterId: string;
-  score: number;
-  totalPoints: number;
-  lastAttempt: string;
-}
 
 interface Chapter {
   _id: string;
@@ -47,14 +40,6 @@ interface Course {
   sections: Section[];
   price: number;
   enrolledStudents?: number;
-}
-
-interface UserProgress {
-  currentSection: string;
-  currentUnit: string;
-  currentChapter: string;
-  completedChapters: string[];
-  quizScores: QuizScore[];
 }
 
 const Dashboard: React.FC = () => {
@@ -95,18 +80,6 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  const handleEnroll = async (courseId: string) => {
-    try {
-      await axios.post(`${API_URL}/api/courses/${courseId}/enroll`);
-      message.success('Enrolled successfully!');
-      const enrolledRes = await axios.get<{ success: boolean; data: Course[] }>(`${API_URL}/api/courses/enrolled`);
-      setEnrolledCourseIds(enrolledRes.data.data.map((c: Course) => c._id));
-    } catch (error: any) {
-      message.error(error.response?.data?.message || 'Error enrolling in course');
-      console.error('Error enrolling:', error);
-    }
-  };
-
   const handleJoinClick = (course: Course) => {
     setSelectedCourse(course);
     setShowEnrollmentConfirm(true);
@@ -132,78 +105,6 @@ const Dashboard: React.FC = () => {
   const handleCancelEnroll = () => {
     setShowEnrollmentConfirm(false);
     setSelectedCourse(null);
-  };
-
-  const getChapterProgress = (courseId: string, chapterId: string) => {
-    const progress: any = {};
-
-    const courseProgress = progress[courseId];
-    if (!courseProgress) return 0;
-
-    const quizScore = courseProgress.quizScores.find(
-      (score: any) => score.chapterId === chapterId
-    );
-
-    if (quizScore) {
-      return (quizScore.score / quizScore.totalPoints) * 100;
-    }
-
-    return courseProgress.completedChapters.includes(chapterId) ? 100 : 0;
-  };
-
-  const getQuizScore = (courseId: string, chapterId: string) => {
-    const progress: any = {};
-
-    const courseProgress = progress[courseId];
-    if (!courseProgress) return null;
-
-    return courseProgress.quizScores.find(
-      (score: any) => score.chapterId === chapterId
-    );
-  };
-
-  const findCurrentChapter = (course: Course, courseId: string) => {
-    const progress: any = {};
-
-    const courseProgress = progress[courseId];
-    if (!courseProgress) return null;
-
-    for (const section of course.sections) {
-      for (const unit of section.units) {
-        for (const chapter of unit.chapters) {
-          if (!courseProgress.completedChapters.includes(chapter._id)) {
-            return chapter;
-          }
-        }
-      }
-    }
-    return null;
-  };
-
-  const calculateProgress = (courseId: string) => {
-    const progress: any = {};
-
-    const courseProgress = progress[courseId];
-    if (!courseProgress) return 0;
-
-    const course = allCourses.find(c => c._id === courseId);
-    if (!course) return 0;
-
-    let totalChapters = 0;
-    let completedChapters = 0;
-
-    course.sections.forEach(section => {
-      section.units.forEach(unit => {
-        unit.chapters.forEach(chapter => {
-          totalChapters++;
-          if (courseProgress.completedChapters.includes(chapter._id)) {
-            completedChapters++;
-          }
-        });
-      });
-    });
-
-    return totalChapters > 0 ? (completedChapters / totalChapters) * 100 : 0;
   };
 
   const handleLogout = async () => {
