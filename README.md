@@ -1,38 +1,31 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-Live Website - https://learning-platform-frontend-gray.vercel.app 
-Go and Join the Couuse
+# Learning Platform Frontend
 
-## Getting Started
+Frontend for a course platform where learners browse and enroll in courses, work through chapters and answer questions, and admins create and manage courses. Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS and Ant Design.
 
-First, run the development server:
+Live site: https://learning-platform-frontend-gray.vercel.app
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev     # development server on http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
+npx tsc --noEmit  # type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The app talks to a separate backend API. Set these variables in `.env.local` (all optional for local browsing):
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | Base URL of the backend API. Falls back to the hosted backend when unset. |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Razorpay key used by the checkout on the courses page. |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- `src/app/` routes: landing page, `login`, `register`, `dashboard` (learner), `courses` (browse, create, edit, learn) and `admin/dashboard` (course builder).
+- `src/components/` shared UI such as the course card, password input, route protection and loading screen.
+- `src/context/` auth, theme and loading providers.
+- `src/hooks/` shared hooks.
