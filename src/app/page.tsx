@@ -57,7 +57,7 @@ export default function LandingPage() {
                 transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
                 className="feature-card"
               >
-                <div className="text-primary-600 mb-4">{feature.icon}</div>
+                <div aria-hidden="true" className="text-primary-600 mb-4">{feature.icon}</div>
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                   {feature.title}
                 </h3>
@@ -94,7 +94,7 @@ export default function LandingPage() {
               className="testimonial-card"
             >
               <p className="text-gray-700 dark:text-gray-300 mb-4">
-                "This platform has completely changed the way I learn. The interactive content and supportive community are amazing!"
+                &ldquo;This platform has completely changed the way I learn. The interactive content and supportive community are amazing!&rdquo;
               </p>
               <p className="font-semibold text-gray-900 dark:text-white">- Learner A</p>
             </motion.div>
@@ -105,7 +105,7 @@ export default function LandingPage() {
               className="testimonial-card"
             >
               <p className="text-gray-700 dark:text-gray-300 mb-4">
-                "The instructors are knowledgeable and the course content is easy to follow. Highly recommend!"
+                &ldquo;The instructors are knowledgeable and the course content is easy to follow. Highly recommend!&rdquo;
               </p>
               <p className="font-semibold text-gray-900 dark:text-white">- Learner B</p>
             </motion.div>
@@ -134,7 +134,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer>
+      <footer className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 dark:text-gray-400">
           <p>&copy; {new Date().getFullYear()} Learning Platform. All rights reserved. Made by AdityaJha</p>
         </div>

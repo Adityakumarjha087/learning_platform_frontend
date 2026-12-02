@@ -48,6 +48,10 @@
     dark:from-gray-900 dark:to-gray-800 py-20;
   }
 
+  .testimonial-card {
+    @apply glass-card p-6 text-left;
+  }
+
   .feature-card {
     @apply glass-card p-6 hover:shadow-xl transition-all duration-300
     animate-slide-up hover:-translate-y-1;
