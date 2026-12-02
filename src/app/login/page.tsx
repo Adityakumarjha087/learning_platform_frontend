@@ -73,6 +73,8 @@ export default function LoginPage() {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="input-field"
                 autoComplete="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
               />
             </div>
