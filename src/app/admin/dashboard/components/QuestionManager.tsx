@@ -38,13 +38,13 @@ const QuestionManager: React.FC<QuestionManagerProps> = ({
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
   const [form] = Form.useForm();
 
-  const handleAddQuestion = async (values: any) => {
+  const handleAddQuestion = async (values: Omit<Question, '_id'>) => {
     await onAddQuestion(values);
     setIsModalVisible(false);
     form.resetFields();
   };
 
-  const handleEditQuestion = async (values: any) => {
+  const handleEditQuestion = async (values: Partial<Question>) => {
     if (editingQuestion) {
       await onEditQuestion(editingQuestion._id, values);
       setEditingQuestion(null);

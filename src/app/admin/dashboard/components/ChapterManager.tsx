@@ -29,13 +29,13 @@ const ChapterManager: React.FC<ChapterManagerProps> = ({
   const [editingChapter, setEditingChapter] = useState<Chapter | null>(null);
   const [form] = Form.useForm();
 
-  const handleAddChapter = async (values: any) => {
+  const handleAddChapter = async (values: Omit<Chapter, '_id'>) => {
     await onAddChapter(values);
     setIsModalVisible(false);
     form.resetFields();
   };
 
-  const handleEditChapter = async (values: any) => {
+  const handleEditChapter = async (values: Partial<Chapter>) => {
     if (editingChapter) {
       await onEditChapter(editingChapter._id, values);
       setEditingChapter(null);
