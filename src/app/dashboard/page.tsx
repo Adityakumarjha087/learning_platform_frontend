@@ -48,6 +48,7 @@ const Dashboard: React.FC = () => {
   const [allCourses, setAllCourses] = useState<Course[]>([]);
   const [enrolledCourseIds, setEnrolledCourseIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [showEnrollmentConfirm, setShowEnrollmentConfirm] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [enrolling, setEnrolling] = useState(false);
@@ -57,6 +58,7 @@ const Dashboard: React.FC = () => {
   }, []);
 
   const fetchCourses = async () => {
+    setLoadError(false);
     try {
       if (user?.role === 'admin') {
         const createdCoursesRes = await axios.get<{ success: boolean; data: Course[] }>(`${API_URL}/api/courses/instructor`, {
@@ -75,6 +77,7 @@ const Dashboard: React.FC = () => {
       }
     } catch (error) {
       console.error('Error fetching courses:', error);
+      setLoadError(true);
       message.error('Failed to load courses.');
     } finally {
       setLoading(false);
@@ -161,7 +164,29 @@ const Dashboard: React.FC = () => {
 
         <main className="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 py-8">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 sm:mb-10 text-center drop-shadow">All Courses</h1>
-          {allCourses.length === 0 && (
+          {loadError && allCourses.length === 0 && (
+            <div
+              role="alert"
+              className="max-w-md mx-auto text-center rounded-2xl bg-white/90 dark:bg-gray-900/80 shadow-xl p-8"
+            >
+              <p className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                We could not load your courses
+              </p>
+              <p className="text-gray-600 dark:text-gray-400 mb-4">
+                Please check your connection and try again.
+              </p>
+              <Button
+                type="primary"
+                onClick={() => {
+                  setLoading(true);
+                  fetchCourses();
+                }}
+              >
+                Try again
+              </Button>
+            </div>
+          )}
+          {!loadError && allCourses.length === 0 && (
             <div
               role="status"
               className="max-w-md mx-auto text-center rounded-2xl bg-white/90 dark:bg-gray-900/80 shadow-xl p-8"
