@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
+import { formatPrice } from '@/lib/formatPrice';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://learning-platform-backend-sa8z.onrender.com';
 
@@ -188,7 +189,7 @@ export default function CoursesPage() {
                   Do you want to join {selectedCourse.title}?
                 </p>
                 <p className="text-xl font-semibold mb-6">
-                  Price: ₹{selectedCourse.price}
+                  Price: {formatPrice(selectedCourse.price)}
                 </p>
                 {paymentError && (
                   <p role="alert" className="text-red-500 text-sm mb-4">
@@ -258,7 +259,7 @@ export default function CoursesPage() {
                     {(course.enrolledStudents ?? 0) === 1 ? 'student' : 'students'} enrolled
                   </span>
                   <span className="text-lg font-semibold text-primary-600">
-                    ₹{course.price}
+                    {formatPrice(course.price)}
                   </span>
                 </div>
                 <button

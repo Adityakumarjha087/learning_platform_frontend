@@ -7,6 +7,7 @@ import { useAuth } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import axios from 'axios';
 import { ArrowRightOutlined } from '@ant-design/icons';
+import { formatPrice } from '@/lib/formatPrice';
 
 const { Title } = Typography;
 
@@ -235,7 +236,7 @@ const Dashboard: React.FC = () => {
                   <p className="text-gray-700 dark:text-gray-300 mb-4 min-h-[60px] text-base sm:text-sm md:text-base">{course.description}</p>
                   <div className="flex justify-between items-center mt-4">
                     <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
-                      Price: <span className="font-bold text-pink-600 dark:text-pink-400">₹{course.price}</span>
+                      Price: <span className="font-bold text-pink-600 dark:text-pink-400">{formatPrice(course.price)}</span>
                     </span>
                   </div>
                 </Card>
@@ -271,7 +272,7 @@ const Dashboard: React.FC = () => {
               <Title level={4}>{selectedCourse.title}</Title>
               <p>Are you sure you want to enroll in this course?</p>
               {selectedCourse.price > 0 && (
-                <p>Price: ₹{selectedCourse.price}</p>
+                <p>Price: {formatPrice(selectedCourse.price)}</p>
               )}
             </div>
           )}

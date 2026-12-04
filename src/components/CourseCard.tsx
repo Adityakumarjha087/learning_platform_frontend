@@ -1,5 +1,6 @@
 import React from 'react';
 import { SettingOutlined } from '@ant-design/icons';
+import { formatPrice } from '@/lib/formatPrice';
 
 interface Course {
   _id: string;
@@ -60,7 +61,7 @@ const CourseCard: React.FC<CourseCardProps> = React.memo(({
           </div>
         </div>
         <div className="text-lg font-semibold text-pink-600 dark:text-pink-400">
-          ₹{course.price}
+          {formatPrice(course.price)}
         </div>
       </div>
       {isExpanded && (
