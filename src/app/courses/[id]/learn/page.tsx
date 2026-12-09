@@ -1,12 +1,14 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Card, Typography, Space, Button, Form, Radio, Input, Result, Spin, message } from 'antd';
 import axios from 'axios';
 import AudioRecorder from '@/components/AudioRecorder';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 
 const { Title, Text } = Typography;
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://learning-platform-backend-sa8z.onrender.com';
 
 interface Question {
   _id: string;
@@ -52,7 +54,7 @@ interface Course {
 const LearningInterface: React.FC = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const id = searchParams.get('id');
+  const { id } = useParams<{ id: string }>();
   const [course, setCourse] = useState<Course | null>(null);
   const [currentChapter, setCurrentChapter] = useState<Chapter | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -65,14 +67,17 @@ const LearningInterface: React.FC = () => {
       setStatus('loading');
       try {
         const chapterId = searchParams.get('chapter');
-        const { data } = await axios.get<Course>(`/api/courses/${id}`);
+        // The backend wraps the course as { success, data }.
+        const { data: body } = await axios.get<{ success: boolean; data: Course }>(`${API_URL}/api/courses/${id}`);
+        const data = body.data;
         setCourse(data);
         setCurrentChapter(null);
         let found = false;
         for (const section of data.sections) {
           for (const unit of section.units) {
             for (const chapter of unit.chapters) {
-              if (chapter._id === chapterId) {
+              // Without a ?chapter= link (e.g. "Continue" on the dashboard) open the first chapter.
+              if (!chapterId || chapter._id === chapterId) {
                 setCurrentChapter(chapter);
                 found = true;
                 break;
