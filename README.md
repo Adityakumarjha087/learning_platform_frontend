@@ -6,6 +6,15 @@ Frontend for a course platform where learners browse and enroll in courses, work
 
 See [WORKFLOW.md](WORKFLOW.md) for the architecture, request flow, pages, deployment and environment variables.
 
+## Screenshots
+
+| Light | Dark |
+| --- | --- |
+| ![Landing page, light theme](docs/screenshots/desktop-light.png) | ![Landing page, dark theme](docs/screenshots/desktop-dark.png) |
+| ![Register page, light theme](docs/screenshots/register-light.png) | ![Sign in page, dark theme](docs/screenshots/login-dark.png) |
+
+<img src="docs/screenshots/mobile-light.png" alt="Landing page on a phone" width="260">
+
 ## Getting started
 
 ```bash
