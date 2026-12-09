@@ -39,7 +39,7 @@ const LoadingContainer = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background: linear-gradient(-45deg, var(--surface-1), var(--surface-2), var(--page), var(--surface-2));
   background-size: 400% 400%;
   animation: ${gradient} 15s ease infinite;
   display: flex;
@@ -51,10 +51,11 @@ const LoadingContainer = styled.div`
 `;
 
 const LoadingContent = styled.div`
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--white) / 0.9);
+  border: 1px solid var(--line);
   padding: 2rem;
   border-radius: 1rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-soft);
   backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
@@ -65,21 +66,21 @@ const LoadingContent = styled.div`
 const LoadingSpinner = styled.div`
   width: 60px;
   height: 60px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #23a6d5;
+  border: 4px solid var(--line);
+  border-top: 4px solid var(--accent);
   border-radius: 50%;
   animation: ${spin} 1s linear infinite;
 `;
 
 const LoadingText = styled.div`
   font-size: 1.5rem;
-  color: #333;
+  color: var(--text);
   font-weight: 600;
   text-align: center;
 `;
 
 const LoadingMessage = styled.p`
-  color: #666;
+  color: var(--text-muted);
   font-size: 1rem;
   text-align: center;
   max-width: 300px;

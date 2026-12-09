@@ -137,9 +137,9 @@ export default function CoursesPage() {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="enrollment-success-title"
-                className="bg-white dark:bg-gray-800 p-8 rounded-lg max-w-md text-center"
+                className="bg-white p-8 rounded-lg max-w-md text-center"
               >
-                <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg
                     className="w-8 h-8 text-green-500"
                     fill="none"
@@ -155,7 +155,7 @@ export default function CoursesPage() {
                   </svg>
                 </div>
                 <h2 id="enrollment-success-title" className="text-2xl font-bold mb-2">Enrollment Successful!</h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-gray-600 mb-4">
                   You have successfully enrolled in {selectedCourse.title}
                 </p>
                 <button
@@ -182,10 +182,10 @@ export default function CoursesPage() {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="payment-modal-title"
-                className="bg-white dark:bg-gray-800 p-8 rounded-lg max-w-md text-center"
+                className="bg-white p-8 rounded-lg max-w-md text-center"
               >
                 <h2 id="payment-modal-title" className="text-2xl font-bold mb-4">Confirm Enrollment</h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-4">
+                <p className="text-gray-600 mb-4">
                   Do you want to join {selectedCourse.title}?
                 </p>
                 <p className="text-xl font-semibold mb-6">
@@ -218,7 +218,7 @@ export default function CoursesPage() {
         </AnimatePresence>
 
         {coursesLoading && (
-          <p role="status" className="text-gray-500 dark:text-gray-400">
+          <p role="status" className="text-gray-500">
             Loading courses...
           </p>
         )}
@@ -239,7 +239,7 @@ export default function CoursesPage() {
         )}
 
         {!coursesLoading && !coursesError && courses.length === 0 && (
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-gray-500">
             No courses are available yet. Please check back soon.
           </p>
         )}
@@ -249,7 +249,7 @@ export default function CoursesPage() {
           {courses.map((course) => (
             <div key={course._id} className="card hover:shadow-xl transition-shadow duration-300">
               <h3 className="text-xl font-semibold mb-2">{course.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-gray-600 mb-4">
                 {course.description}
               </p>
               <div className="flex justify-between items-center">

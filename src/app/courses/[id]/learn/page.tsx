@@ -151,7 +151,7 @@ const LearningInterface: React.FC = () => {
   if (!course || !currentChapter) {
     if (status === 'loading') {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900" role="status" aria-live="polite">
+        <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
           <Spin size="large" tip="Loading chapter...">
             <div className="p-12" />
           </Spin>
@@ -159,7 +159,7 @@ const LearningInterface: React.FC = () => {
       );
     }
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
+      <div className="min-h-screen flex items-center justify-center px-4">
         <Result
           status={status === 'error' ? 'error' : '404'}
           title={status === 'error' ? 'Could not load this chapter' : 'Chapter not found'}
@@ -179,13 +179,13 @@ const LearningInterface: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-100 to-pink-50 dark:from-gray-900 dark:to-gray-800 py-6 px-2 sm:px-4 md:px-6 lg:px-8">
+    <div className="min-h-screen py-6 px-2 sm:px-4 md:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center mb-8 gap-2 sm:gap-4">
           <Button
             type="link"
             icon={<ArrowLeftOutlined />}
-            className="text-blue-600 dark:text-blue-300 font-semibold w-full sm:w-auto"
+            className="text-blue-600 font-semibold w-full sm:w-auto"
             onClick={() => router.push('/dashboard')}
           >
             Back to Dashboard
@@ -194,14 +194,14 @@ const LearningInterface: React.FC = () => {
             {currentChapter.title}
           </Title>
         </div>
-        <Card className="rounded-2xl shadow-xl bg-white/90 dark:bg-gray-900/80 border-0 mb-8">
-          <Text className="text-base sm:text-lg text-gray-700 dark:text-gray-300">{currentChapter.content}</Text>
+        <Card className="rounded-2xl shadow-xl bg-white/90 border-0 mb-8">
+          <Text className="text-base sm:text-lg text-gray-700">{currentChapter.content}</Text>
         </Card>
-        <Form form={form} layout="vertical" style={{ marginTop: '24px' }} className="bg-white dark:bg-gray-900 p-4 sm:p-6 rounded-xl shadow-lg">
+        <Form form={form} layout="vertical" style={{ marginTop: '24px' }} className="bg-white p-4 sm:p-6 rounded-xl shadow-lg">
           {currentChapter.questions.map((question, index) => (
-            <Card key={question._id} className="mb-6 rounded-xl shadow bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-800 dark:to-gray-900 border-0">
+            <Card key={question._id} className="mb-6 rounded-xl shadow bg-gradient-to-br from-purple-50 to-pink-50 border-0">
               <Space direction="vertical" style={{ width: '100%' }}>
-                <Text strong className="text-base sm:text-lg text-blue-700 dark:text-blue-300">Question {index + 1}: {question.question}</Text>
+                <Text strong className="text-base sm:text-lg text-blue-700">Question {index + 1}: {question.question}</Text>
                 {question.media && (
                   <div>
                     {question.media.type === 'image' ? (
@@ -219,7 +219,7 @@ const LearningInterface: React.FC = () => {
                     <Radio.Group className="flex flex-col gap-2">
                       <Space direction="vertical">
                         {question.options?.map((option, optionIndex) => (
-                          <Radio key={optionIndex} value={option} className="rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 border-0 w-full sm:w-auto">
+                          <Radio key={optionIndex} value={option} className="rounded-lg px-3 py-2 bg-gray-100 border-0 w-full sm:w-auto">
                             {option}
                           </Radio>
                         ))}
@@ -232,7 +232,7 @@ const LearningInterface: React.FC = () => {
                     name={question._id}
                     rules={[{ required: true, message: 'Please fill in the blank' }]}
                   >
-                    <Input placeholder="Enter your answer" className="rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 border-0 w-full" />
+                    <Input placeholder="Enter your answer" className="rounded-lg px-3 py-2 bg-gray-100 border-0 w-full" />
                   </Form.Item>
                 )}
                 {question.type === 'text' && (
@@ -240,7 +240,7 @@ const LearningInterface: React.FC = () => {
                     name={question._id}
                     rules={[{ required: true, message: 'Please enter your answer' }]}
                   >
-                    <Input.TextArea rows={4} placeholder="Enter your answer" className="rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 border-0 w-full" />
+                    <Input.TextArea rows={4} placeholder="Enter your answer" className="rounded-lg px-3 py-2 bg-gray-100 border-0 w-full" />
                   </Form.Item>
                 )}
                 {question.type === 'audio' && (

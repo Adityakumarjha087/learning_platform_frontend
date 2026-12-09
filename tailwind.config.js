@@ -1,5 +1,10 @@
+const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+const themed = (name) =>
+  Object.fromEntries(shades.map((shade) => [shade, `rgb(var(--${name}-${shade}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: 'class',
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -7,31 +12,19 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // Every colour family reads from CSS variables (see globals.css), so each class
+      // follows the active light/dark theme without separate dark: variants.
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-        },
-        secondary: {
-          50: '#fdf4ff',
-          100: '#fae8ff',
-          200: '#f5d0fe',
-          300: '#f0abfc',
-          400: '#e879f9',
-          500: '#d946ef',
-          600: '#c026d3',
-          700: '#a21caf',
-          800: '#86198f',
-          900: '#701a75',
-        },
+        white: 'rgb(var(--white) / <alpha-value>)',
+        gray: themed('gray'),
+        primary: themed('primary'),
+        secondary: themed('secondary'),
+        blue: themed('blue'),
+        indigo: themed('blue'),
+        purple: themed('secondary'),
+        pink: themed('pink'),
+        red: themed('red'),
+        green: themed('green'),
       },
       fontFamily: {
         sans: ['Inter var', 'sans-serif'],

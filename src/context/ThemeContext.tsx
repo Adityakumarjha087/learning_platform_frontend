@@ -1,7 +1,9 @@
 "use client";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { ConfigProvider, theme as antdTheme } from "antd";
+import { THEME_STORAGE_KEY, type Theme } from "@/lib/theme";
 
-const ThemeContext = createContext({
+const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
   theme: "light",
   toggleTheme: () => {},
 });
@@ -10,24 +12,51 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState("light");
+function readTheme(): Theme {
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
 
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<Theme>("light");
+
+  // The init script already set the class; sync React state with it after hydration.
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) setTheme(saved);
+    setTheme(readTheme());
   }, []);
 
-  useEffect(() => {
-    document.body.className = theme;
-    localStorage.setItem("theme", theme);
-  }, [theme]);
+  const toggleTheme = useCallback(() => {
+    const next: Theme = readTheme() === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    root.classList.toggle("dark", next === "dark");
+    root.style.colorScheme = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Storage can be blocked; the theme still applies for this visit.
+    }
+    setTheme(next);
+  }, []);
 
-  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+  const dark = theme === "dark";
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
+      <ConfigProvider
+        theme={{
+          algorithm: dark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+          token: dark
+            ? {
+                colorPrimary: "#10b981",
+                colorTextLightSolid: "#000000",
+                colorBgBase: "#000000",
+                colorBgContainer: "#111111",
+                colorBorder: "#262626",
+              }
+            : { colorPrimary: "#16a34a", colorTextBase: "#052e16", colorBorder: "#bbf7d0" },
+        }}
+      >
+        {children}
+      </ConfigProvider>
     </ThemeContext.Provider>
   );
-} 
+}

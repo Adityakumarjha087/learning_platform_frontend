@@ -179,48 +179,48 @@ const CourseBuilderPage: React.FC = () => {
 
   return (
     <ProtectedRoute allowedRoles={['admin']}>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-100 to-pink-50 dark:from-gray-900 dark:to-gray-800 py-8 px-2 sm:px-4 md:px-6 lg:px-8">
+      <div className="min-h-screen py-8 px-2 sm:px-4 md:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <Title level={2} className="mb-8 text-center text-2xl sm:text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-500 to-pink-500 bg-clip-text text-transparent drop-shadow">
             Course Builder: {course?.title}
           </Title>
           <div className="mb-8">
-            <Title level={4} className="mb-4 text-blue-700 dark:text-blue-300 text-lg sm:text-2xl">Sections</Title>
+            <Title level={4} className="mb-4 text-blue-700 text-lg sm:text-2xl">Sections</Title>
             <List
               bordered
               dataSource={course?.sections || []}
               locale={{ emptyText: <Empty description="No sections yet. Add your first section!" /> }}
               renderItem={section => (
-                <List.Item style={{ display: 'block', background: '#f7f8fa', marginBottom: 16, borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+                <List.Item style={{ display: 'block', background: 'var(--surface-1)', marginBottom: 16, borderRadius: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
                   <div style={{ width: '100%' }}>
-                    <strong className="text-lg text-blue-700 dark:text-blue-300">{section.title}</strong>
+                    <strong className="text-lg text-blue-700">{section.title}</strong>
                     <div className="text-gray-500 mb-2">{section.description}</div>
                     <div className="ml-0 sm:ml-4 mb-2">
-                      <Title level={5} className="mb-2 text-purple-700 dark:text-purple-300 text-base sm:text-lg">Units</Title>
+                      <Title level={5} className="mb-2 text-purple-700 text-base sm:text-lg">Units</Title>
                       <List
                         size="small"
                         bordered
                         dataSource={section.units || []}
                         locale={{ emptyText: <Empty description="No units yet. Add your first unit!" image={Empty.PRESENTED_IMAGE_SIMPLE} /> }}
                         renderItem={unit => (
-                          <List.Item style={{ display: 'block', background: '#f0f4fa', marginBottom: 8, borderRadius: 10, boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
+                          <List.Item style={{ display: 'block', background: 'var(--surface-2)', marginBottom: 8, borderRadius: 10, boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
                             <div style={{ width: '100%' }}>
-                              <strong className="text-base text-purple-700 dark:text-purple-300">{unit.title}</strong>
+                              <strong className="text-base text-purple-700">{unit.title}</strong>
                               <div className="text-gray-500 mb-1">{unit.description}</div>
                               <div className="ml-0 sm:ml-4 mb-2">
-                                <Title level={5} className="mb-2 text-pink-700 dark:text-pink-300 text-base sm:text-lg">Chapters</Title>
+                                <Title level={5} className="mb-2 text-pink-700 text-base sm:text-lg">Chapters</Title>
                                 <List
                                   size="small"
                                   bordered
                                   dataSource={unit.chapters || []}
                                   locale={{ emptyText: <Empty description="No chapters yet. Add your first chapter!" image={Empty.PRESENTED_IMAGE_SIMPLE} /> }}
                                   renderItem={chapter => (
-                                    <List.Item style={{ display: 'block', background: '#f8f0fa', marginBottom: 6, borderRadius: 8, boxShadow: '0 1px 4px rgba(0,0,0,0.02)' }}>
+                                    <List.Item style={{ display: 'block', background: 'var(--surface-3)', marginBottom: 6, borderRadius: 8, boxShadow: '0 1px 4px rgba(0,0,0,0.02)' }}>
                                       <div style={{ width: '100%' }}>
-                                        <strong className="text-pink-700 dark:text-pink-300">{chapter.title}</strong>
+                                        <strong className="text-pink-700">{chapter.title}</strong>
                                         <div className="text-gray-500 mb-1">{chapter.content}</div>
                                         <div className="ml-0 sm:ml-4 mb-2">
-                                          <Title level={5} className="mb-2 text-indigo-700 dark:text-indigo-300 text-base sm:text-lg">Questions</Title>
+                                          <Title level={5} className="mb-2 text-indigo-700 text-base sm:text-lg">Questions</Title>
                                           <List
                                             size="small"
                                             bordered
@@ -249,7 +249,7 @@ const CourseBuilderPage: React.FC = () => {
                                     </List.Item>
                                   )}
                                 />
-                                <div className="mt-4 p-4 border rounded-lg bg-white dark:bg-gray-800">
+                                <div className="mt-4 p-4 border rounded-lg bg-white">
                                   <Title level={5}>Add New Chapter</Title>
                                   <Input
                                     placeholder="Chapter Title"
@@ -278,7 +278,7 @@ const CourseBuilderPage: React.FC = () => {
                           </List.Item>
                         )}
                       />
-                      <div className="mt-4 p-4 border rounded-lg bg-white dark:bg-gray-800">
+                      <div className="mt-4 p-4 border rounded-lg bg-white">
                         <Title level={5}>Add New Unit</Title>
                         <Input
                           placeholder="Unit Title"
@@ -307,7 +307,7 @@ const CourseBuilderPage: React.FC = () => {
                 </List.Item>
               )}
             />
-            <div className="mt-8 p-4 border rounded-lg bg-white dark:bg-gray-800">
+            <div className="mt-8 p-4 border rounded-lg bg-white">
               <Title level={4}>Add New Section</Title>
               <Input
                 placeholder="Section Title"

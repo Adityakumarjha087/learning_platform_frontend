@@ -5,6 +5,7 @@ import { Card, Typography, Button, Row, Col, Spin, message, Modal } from 'antd';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import ThemeToggle from '@/components/ThemeToggle';
 import axios from 'axios';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import { formatPrice } from '@/lib/formatPrice';
@@ -131,8 +132,8 @@ const Dashboard: React.FC = () => {
 
   return (
     <ProtectedRoute allowedRoles={['admin', 'learner']}>
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-100 to-pink-50 dark:from-gray-900 dark:to-gray-800">
-        <nav aria-label="Main" className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-md">
+      <div className="min-h-screen">
+        <nav aria-label="Main" className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row justify-between items-center h-auto md:h-16 py-4 md:py-0">
               <div className="flex items-center mb-4 md:mb-0">
@@ -141,7 +142,7 @@ const Dashboard: React.FC = () => {
                 </span>
               </div>
               <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4">
-                <span className="text-gray-700 dark:text-gray-300 font-medium">
+                <span className="text-gray-700 font-medium">
                   Welcome, {user?.name}
                 </span>
                 {user?.role === 'admin' && (
@@ -158,22 +159,23 @@ const Dashboard: React.FC = () => {
                 >
                   Logout
                 </button>
+                <ThemeToggle />
               </div>
             </div>
           </div>
         </nav>
 
         <main className="max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 py-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-8 sm:mb-10 text-center drop-shadow">All Courses</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 sm:mb-10 text-center drop-shadow">All Courses</h1>
           {loadError && allCourses.length === 0 && (
             <div
               role="alert"
-              className="max-w-md mx-auto text-center rounded-2xl bg-white/90 dark:bg-gray-900/80 shadow-xl p-8"
+              className="max-w-md mx-auto text-center rounded-2xl bg-white/90 shadow-xl p-8"
             >
-              <p className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+              <p className="text-lg font-semibold text-gray-900 mb-2">
                 We could not load your courses
               </p>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-gray-600 mb-4">
                 Please check your connection and try again.
               </p>
               <Button
@@ -190,12 +192,12 @@ const Dashboard: React.FC = () => {
           {!loadError && allCourses.length === 0 && (
             <div
               role="status"
-              className="max-w-md mx-auto text-center rounded-2xl bg-white/90 dark:bg-gray-900/80 shadow-xl p-8"
+              className="max-w-md mx-auto text-center rounded-2xl bg-white/90 shadow-xl p-8"
             >
-              <p className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+              <p className="text-lg font-semibold text-gray-900 mb-2">
                 No courses yet
               </p>
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-gray-600">
                 {user?.role === 'admin'
                   ? 'Courses you create will show up here.'
                   : 'New courses will appear here as soon as they are published. Check back soon.'}
@@ -206,8 +208,8 @@ const Dashboard: React.FC = () => {
             {allCourses.map((course) => (
               <Col xs={24} sm={24} md={12} lg={8} key={course._id} className="mb-6">
                 <Card
-                  className="rounded-2xl shadow-xl hover:shadow-2xl transition-all border-0 bg-white/90 dark:bg-gray-900/80 h-full flex flex-col justify-between"
-                  title={<span className="font-semibold text-lg text-blue-700 dark:text-blue-300 truncate block">{course.title}</span>}
+                  className="lift-3d rounded-2xl shadow-xl hover:shadow-2xl border-0 bg-white/90 h-full flex flex-col justify-between"
+                  title={<span className="font-semibold text-lg text-blue-700 truncate block">{course.title}</span>}
                   extra={
                     enrolledCourseIds.includes(course._id) ? (
                       <Button
@@ -233,10 +235,10 @@ const Dashboard: React.FC = () => {
                   style={{ minHeight: 220 }}
                   bodyStyle={{ padding: 20 }}
                 >
-                  <p className="text-gray-700 dark:text-gray-300 mb-4 min-h-[60px] text-base sm:text-sm md:text-base">{course.description}</p>
+                  <p className="text-gray-700 mb-4 min-h-[60px] text-base sm:text-sm md:text-base">{course.description}</p>
                   <div className="flex justify-between items-center mt-4">
-                    <span className="text-sm text-gray-500 dark:text-gray-400 font-medium">
-                      Price: <span className="font-bold text-pink-600 dark:text-pink-400">{formatPrice(course.price)}</span>
+                    <span className="text-sm text-gray-500 font-medium">
+                      Price: <span className="font-bold text-pink-600">{formatPrice(course.price)}</span>
                     </span>
                   </div>
                 </Card>

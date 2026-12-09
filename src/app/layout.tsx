@@ -3,15 +3,20 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { themeInitScript } from "@/lib/theme";
 import { LoadingProvider } from '../context/LoadingContext';
 import MotionProvider from '@/components/MotionProvider';
+import FloatingThemeToggle from '@/components/FloatingThemeToggle';
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0ea5e9",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -25,8 +30,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    // suppressHydrationWarning: the inline script adds the theme class before React hydrates.
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link
           rel="stylesheet"
           href="https://rsms.me/inter/inter.css"
@@ -37,11 +44,17 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.variable} font-sans antialiased`}>
+        <div aria-hidden="true" className="glow-blobs">
+          <span />
+          <span />
+          <span />
+        </div>
         <MotionProvider>
           <LoadingProvider>
             <ThemeProvider>
               <AuthProvider>
-                <main className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+                <FloatingThemeToggle />
+                <main className="min-h-screen">
                   {children}
                 </main>
               </AuthProvider>

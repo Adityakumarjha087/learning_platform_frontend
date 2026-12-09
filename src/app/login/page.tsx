@@ -56,14 +56,14 @@ export default function LoginPage() {
             <h1 className="text-3xl font-display font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
               Welcome Back
             </h1>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-gray-600">
               Sign in to continue your learning journey
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                 Email
               </label>
               <input
@@ -80,7 +80,7 @@ export default function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
               </label>
               <PasswordInput
@@ -98,7 +98,7 @@ export default function LoginPage() {
                 role="alert"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-red-500 text-sm text-center p-2 bg-red-50 dark:bg-red-900/20 rounded"
+                className="text-red-500 text-sm text-center p-2 bg-red-50 rounded"
               >
                 {error}
               </motion.div>
@@ -114,7 +114,7 @@ export default function LoginPage() {
           </form>
 
           <div className="text-center space-y-4">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-gray-600">
               Don't have an account?{' '}
               <Link
                 href="/register"

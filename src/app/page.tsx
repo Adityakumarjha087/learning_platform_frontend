@@ -17,7 +17,7 @@ export default function LandingPage() {
             <h1 className="text-4xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent mb-6">
               Transform Your Learning Journey
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Discover a world of knowledge with our interactive courses and personalized learning experience.
             </p>
             <div className="flex justify-center space-x-4">
@@ -32,7 +32,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-white dark:bg-gray-900">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -40,10 +40,10 @@ export default function LandingPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
               Why Choose Our Platform?
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
+            <p className="text-xl text-gray-600">
               Experience learning like never before
             </p>
           </motion.div>
@@ -58,10 +58,10 @@ export default function LandingPage() {
                 className="feature-card"
               >
                 <div aria-hidden="true" className="text-primary-600 mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 dark:text-gray-400">
+                <p className="text-gray-600">
                   {feature.description}
                 </p>
               </motion.div>
@@ -70,7 +70,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-gray-50 dark:bg-gray-800">
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -78,10 +78,10 @@ export default function LandingPage() {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
               What Our Learners Say
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
+            <p className="text-xl text-gray-600">
               Hear from our satisfied students
             </p>
           </motion.div>
@@ -93,10 +93,10 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.5 }}
               className="testimonial-card"
             >
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-gray-700 mb-4">
                 &ldquo;This platform has completely changed the way I learn. The interactive content and supportive community are amazing!&rdquo;
               </p>
-              <p className="font-semibold text-gray-900 dark:text-white">- Learner A</p>
+              <p className="font-semibold text-gray-900">- Learner A</p>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -104,16 +104,16 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="testimonial-card"
             >
-              <p className="text-gray-700 dark:text-gray-300 mb-4">
+              <p className="text-gray-700 mb-4">
                 &ldquo;The instructors are knowledgeable and the course content is easy to follow. Highly recommend!&rdquo;
               </p>
-              <p className="font-semibold text-gray-900 dark:text-white">- Learner B</p>
+              <p className="font-semibold text-gray-900">- Learner B</p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-800 dark:to-gray-900">
+      <section className="py-20 bg-gray-50/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -121,10 +121,10 @@ export default function LandingPage() {
             transition={{ duration: 0.5 }}
             className="glass-card p-8 max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
               Ready to Start Learning?
             </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+            <p className="text-xl text-gray-600 mb-8">
               Join thousands of learners who are already transforming their lives.
             </p>
             <Link href="/register" className="btn-primary">
@@ -135,7 +135,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600 dark:text-gray-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600">
           <p>&copy; {new Date().getFullYear()} Learning Platform. All rights reserved. Made by AdityaJha</p>
         </div>
       </footer>

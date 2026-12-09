@@ -65,14 +65,14 @@ export default function RegisterPage() {
             <h1 className="text-3xl font-display font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent">
               Create Account
             </h1>
-            <p className="mt-2 text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-gray-600">
               Join our learning community today
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="name" className="block text-sm font-medium text-gray-700">
                 Full Name
               </label>
               <input
@@ -87,7 +87,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                 Email
               </label>
               <input
@@ -104,7 +104,7 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
               </label>
               <PasswordInput
@@ -117,13 +117,13 @@ export default function RegisterPage() {
                 aria-describedby="password-hint"
                 required
               />
-              <p id="password-hint" className="text-xs text-gray-500 dark:text-gray-400">
+              <p id="password-hint" className="text-xs text-gray-500">
                 Use at least 8 characters.
               </p>
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
                 Confirm Password
               </label>
               <PasswordInput
@@ -151,14 +151,14 @@ export default function RegisterPage() {
                 onChange={() => setRegisterAsAdmin(!registerAsAdmin)}
                 className="form-checkbox"
               />
-              <label htmlFor="registerAsAdmin" className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <label htmlFor="registerAsAdmin" className="text-sm font-medium text-gray-700">
                 Register as administrator
               </label>
             </div>
 
             {registerAsAdmin && (
               <div className="space-y-2">
-                <label htmlFor="adminToken" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                <label htmlFor="adminToken" className="block text-sm font-medium text-gray-700">
                   Admin Authentication Token
                 </label>
                 <PasswordInput
@@ -177,7 +177,7 @@ export default function RegisterPage() {
                 role="alert"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-red-500 text-sm text-center p-2 bg-red-50 dark:bg-red-900/20 rounded"
+                className="text-red-500 text-sm text-center p-2 bg-red-50 rounded"
               >
                 {error}
               </motion.div>
@@ -193,7 +193,7 @@ export default function RegisterPage() {
           </form>
 
           <div className="text-center space-y-4">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-gray-600">
               Already have an account?{' '}
               <Link
                 href="/login"
