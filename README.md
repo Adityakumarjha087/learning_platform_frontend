@@ -1,8 +1,10 @@
 # Learning Platform Frontend
 
+**Live:** https://learning-platform-frontend-gray.vercel.app · **API:** [learning_platform_backend](https://github.com/Adityakumarjha087/learning_platform_backend)
+
 Frontend for a course platform where learners browse and enroll in courses, work through chapters and answer questions, and admins create and manage courses. Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS and Ant Design.
 
-Live site: https://learning-platform-frontend-gray.vercel.app
+See [WORKFLOW.md](WORKFLOW.md) for the architecture, request flow, pages, deployment and environment variables.
 
 ## Getting started
 
@@ -28,4 +30,11 @@ The app talks to a separate backend API. Set these variables in `.env.local` (al
 - `src/app/` routes: landing page, `login`, `register`, `dashboard` (learner), `courses` (browse, create, edit, learn) and `admin/dashboard` (course builder).
 - `src/components/` shared UI such as the course card, password input, route protection and loading screen.
 - `src/context/` auth, theme and loading providers.
+- `src/lib/` helpers, including the theme init script.
+
+## Theme
+
+A sun/moon button switches between a light theme (white and green) and a dark theme (true black with
+emerald, cyan and violet accents). The first visit follows the OS setting; the choice is saved in
+`localStorage` and applied before the page paints.
 - `src/hooks/` shared hooks.
