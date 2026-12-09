@@ -31,7 +31,7 @@ const CourseCard = dynamic(() => import('@/components/CourseCard'), {
 });
 
 export default function AdminDashboard() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const router = useRouter();
   const [courses, setCourses] = useState<Course[]>([]);
   const [showAddCourse, setShowAddCourse] = useState(false);
@@ -135,7 +135,7 @@ export default function AdminDashboard() {
                   Switch to User Dashboard
                 </button>
                 <button
-                  onClick={() => router.push('/login')}
+                  onClick={logout}
                   className="w-full md:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-500 text-white font-semibold shadow hover:from-pink-600 hover:to-purple-600 transition"
                 >
                   Logout
